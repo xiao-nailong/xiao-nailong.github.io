@@ -477,6 +477,7 @@ body::after {
   color: #cfd8e3 !important;
   font-size: 15px;
   line-height: 1 !important;
+  white-space: nowrap;
 }
 
 #page-nav a:hover {
@@ -489,6 +490,7 @@ body::after {
 #page-nav .extend {
   float: none;
   min-width: 44px;
+  padding: 0 16px !important;
 }
 
 #page-nav .current {
