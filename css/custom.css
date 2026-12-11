@@ -428,10 +428,20 @@ body::after {
 /* ---------- 首页列表：摘要多行省略截断（详情页不截断） ---------- */
 .article-excerpt {
   display: -webkit-box !important;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
   word-break: break-word;
+}
+
+.article-excerpt h2,
+.article-excerpt h3,
+.article-excerpt h4,
+.article-excerpt pre,
+.article-excerpt figure,
+.article-excerpt blockquote,
+.article-excerpt .highlight {
+  display: none;
 }
 
 .article-excerpt .article-more-link {
@@ -440,37 +450,48 @@ body::after {
 
 /* ---------- 分页控件 ---------- */
 #page-nav {
-  background: rgba(24, 30, 44, 0.92) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
-  border-radius: 14px !important;
-  margin: 28px 0 !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 32px 0 !important;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
   overflow: visible !important;
-  padding: 10px 14px;
 }
 
 #page-nav a,
 #page-nav span {
-  display: inline-block !important;
-  height: auto !important;
-  line-height: 1.6 !important;
-  padding: 8px 14px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px !important;
   border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
   color: #cfd8e3 !important;
+  font-size: 15px;
+  line-height: 1 !important;
 }
 
 #page-nav a:hover {
-  background: rgba(126, 200, 255, 0.18) !important;
+  background: rgba(126, 200, 255, 0.2) !important;
   color: #7ec8ff !important;
 }
 
 #page-nav .prev,
-#page-nav .next {
+#page-nav .next,
+#page-nav .extend {
   float: none;
+  min-width: 44px;
 }
 
 #page-nav .current {
-  background: #7ec8ff;
+  background: #7ec8ff !important;
   color: #0d1420 !important;
   font-weight: 700;
 }
