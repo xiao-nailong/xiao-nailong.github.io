@@ -595,6 +595,42 @@ body::after {
   display: inline-block;
 }
 
+/* 详情页上一篇/下一篇导航：水平居中对齐 */
+#article-nav {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: 28px 0 !important;
+  text-align: center;
+}
+
+#article-nav::before {
+  display: none;
+}
+
+.article-nav-link-wrap {
+  float: none !important;
+  width: auto !important;
+  text-align: center !important;
+  padding: 0 !important;
+  margin-top: 0;
+}
+
+#article-nav-newer,
+#article-nav-older {
+  float: none !important;
+  text-align: center !important;
+  padding: 0 !important;
+}
+
+.article-nav-caption {
+  color: #7df3ff;
+}
+
+.article-nav-title {
+  color: #cfd8e3;
+}
+
 /* ---------- 评论区卡片 ---------- */
 #comments {
   margin-top: 28px;
