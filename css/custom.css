@@ -161,15 +161,15 @@ body::after {
 
 /* ---------- 个人信息卡片 ---------- */
 #profile-card {
-  padding: 30px 24px;
-  text-align: center;
+  padding: 32px 28px;
+  text-align: left;
 }
 
 .profile-avatar {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 16px;
-  border-radius: 18px;
+  width: 112px;
+  height: 112px;
+  margin: 0 0 18px 0;
+  border-radius: 20px;
   background-size: cover;
   background-position: center;
   border: 3px solid rgba(255, 255, 255, 0.28);
@@ -177,21 +177,22 @@ body::after {
 }
 
 .profile-name {
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 700;
   color: #fff;
   margin-bottom: 6px;
 }
 
 .profile-bio {
-  font-size: 13px;
+  font-size: 14px;
   color: #b8c2cf;
   margin-bottom: 22px;
 }
 
 .profile-stats {
   display: flex;
-  justify-content: space-around;
+  justify-content: flex-start;
+  gap: 40px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 18px;
 }
