@@ -440,7 +440,8 @@ body::after {
 .article-excerpt pre,
 .article-excerpt figure,
 .article-excerpt blockquote,
-.article-excerpt .highlight {
+.article-excerpt .highlight,
+.article-excerpt p:not(:first-of-type) {
   display: none;
 }
 
