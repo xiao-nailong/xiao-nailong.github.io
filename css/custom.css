@@ -506,7 +506,7 @@ body::after {
 
 /* ---------- 卡片加宽、内边距加大 ---------- */
 .article-inner {
-  padding: 30px 32px;
+  padding: 40px 44px;
 }
 
 .article-meta,
@@ -530,14 +530,34 @@ body::after {
   justify-content: center;
 }
 
-/* ---------- 详情页：标题/日期/段落居中，代码·列表·引用保持左对齐 ---------- */
+/* ---------- 详情页版式：完完全全居中，标题与留白放大 ---------- */
 .article:not(.article-index) .article-meta,
-.article:not(.article-index) .article-header {
+.article:not(.article-index) .article-header,
+.article:not(.article-index) .article-entry {
   text-align: center;
 }
 
-.article:not(.article-index) .article-entry {
-  text-align: center;
+.article:not(.article-index) .article-title,
+.article:not(.article-index) .article-title a {
+  font-size: 44px;
+  line-height: 1.25;
+}
+
+.article:not(.article-index) .article-entry h2 {
+  font-size: 32px;
+  margin: 32px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.article:not(.article-index) .article-entry h3 {
+  font-size: 22px;
+  margin: 24px 0 12px;
+}
+
+.article:not(.article-index) .article-entry p {
+  font-size: 17px;
+  line-height: 1.9;
 }
 
 .article:not(.article-index) .article-entry pre,
@@ -546,6 +566,27 @@ body::after {
 .article:not(.article-index) .article-entry ul,
 .article:not(.article-index) .article-entry ol,
 .article:not(.article-index) .article-entry table {
+  margin-left: auto;
+  margin-right: auto;
   text-align: left;
+}
+
+.article:not(.article-index) .article-entry ul,
+.article:not(.article-index) .article-entry ol {
+  display: inline-block;
+}
+
+/* ---------- 评论区卡片 ---------- */
+#comments {
+  margin-top: 28px;
+  padding: 36px 40px;
+  background: rgba(24, 30, 44, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+#comments iframe {
+  width: 100% !important;
 }
 
