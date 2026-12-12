@@ -1,0 +1,696 @@
+/* =========================================================
+   自定义样式 v11：壁纸背景 + 玻璃卡片布局
+   本版更新：
+   1. 修复评论区被 giscus iframe 撑宽、与正文卡片不对齐的问题
+   2. 整体视觉打磨：渐变徽标、卡片悬停、排版可读性、代码块、
+      上下篇导航胶囊化、滚动条与选区配色等
+   ========================================================= */
+html, body {
+  min-height: 100%;
+}
+body {
+  background: #05080f;
+  color: #dbe7f3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+/* ---------- 背景层：壁纸压暗 + 青紫霓虹光晕 ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -24px;
+  z-index: 0;
+  background:
+    radial-gradient(900px 600px at 12% 8%, rgba(0, 229, 255, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 88% 92%, rgba(255, 45, 138, 0.12), transparent 60%),
+    radial-gradient(700px 500px at 80% 10%, rgba(123, 92, 255, 0.14), transparent 60%),
+    url("/images/wallpaper.jpg") center center no-repeat;
+  background-size: cover, cover, cover, cover;
+  filter: blur(14px) brightness(0.32) saturate(0.75) hue-rotate(10deg);
+  pointer-events: none;
+}
+/* 深色遮罩 + 赛博网格 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 8, 15, 0.72), rgba(5, 8, 15, 0.86)),
+    linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  pointer-events: none;
+}
+#container, #wrap {
+  background: transparent !important;
+}
+#wrap {
+  position: relative;
+  z-index: 1;
+}
+/* ---------- 顶部导航 ---------- */
+#header {
+  height: auto;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.22);
+  background: rgba(8, 12, 22, 0.62);
+  box-shadow: 0 1px 18px rgba(0, 229, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+#header::before, #header::after {
+  display: none;
+}
+#banner {
+  display: none;
+}
+#header-outer {
+  height: auto;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#header-title {
+  position: static;
+  height: auto;
+  margin: 0;
+  text-align: left;
+}
+#logo {
+  color: #f2faff !important;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(92deg, #f2faff 30%, #7df3ff 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  transition: opacity 0.2s ease;
+}
+#logo:hover {
+  opacity: 0.85;
+}
+#subtitle {
+  color: #cfd8e3 !important;
+}
+#header-inner {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+#main-nav {
+  float: none;
+  margin: 0;
+}
+.main-nav-link, .nav-icon {
+  color: rgba(255, 255, 255, 0.75) !important;
+  opacity: 1;
+  text-shadow: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.main-nav-link:hover, .nav-icon:hover {
+  color: #00e5ff !important;
+  text-shadow: none;
+  background: rgba(0, 229, 255, 0.08);
+}
+/* ---------- 主体两栏 ---------- */
+.outer {
+  max-width: 1320px;
+  padding: 32px 24px;
+  margin: 0 auto;
+  display: block;
+}
+@media (min-width: 768px) {
+  .outer {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+  #main {
+    flex: 1 1 auto;
+    width: auto !important;
+    float: none !important;
+    min-width: 0;
+  }
+  #sidebar {
+    flex: 0 0 260px;
+    width: 260px !important;
+    float: none !important;
+    order: -1;
+    position: sticky;
+    top: 24px;
+    align-self: flex-start;
+    margin-left: 0;
+  }
+}
+@media (max-width: 767px) {
+  .outer {
+    display: flex;
+    flex-direction: column;
+  }
+  #sidebar {
+    order: -1;
+    margin-bottom: 24px;
+  }
+}
+/* ---------- 玻璃卡片通用 ---------- */
+.glass-card,
+.article-inner,
+.widget {
+  background: linear-gradient(160deg, rgba(13, 20, 36, 0.88), rgba(8, 12, 22, 0.84)) !important;
+  border: 1px solid rgba(0, 229, 255, 0.24) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 229, 255, 0.1), 0 0 26px rgba(0, 229, 255, 0.1) !important;
+}
+/* 首页列表卡片：悬停轻轻上浮 + 边框提亮 */
+.article-index .article-inner {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.article-index .article-inner:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 229, 255, 0.45) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(0, 229, 255, 0.12), 0 0 34px rgba(0, 229, 255, 0.18) !important;
+}
+/* ---------- 个人信息卡片 ---------- */
+#profile-card {
+  padding: 32px 26px;
+  text-align: center;
+}
+.profile-avatar {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid rgba(0, 229, 255, 0.35);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+}
+.profile-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f2faff;
+  margin-bottom: 6px;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+.profile-bio {
+  font-size: 14px;
+  color: #b8c2cf;
+  margin-bottom: 22px;
+}
+.profile-stats {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  border-top: 1px solid rgba(0, 229, 255, 0.18);
+  padding-top: 18px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-num {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+.stat-label {
+  font-size: 12px;
+  color: #9aa6b5;
+}
+/* ---------- 文章卡片 ---------- */
+.article {
+  margin: 0 0 24px 0;
+}
+.article-inner {
+  overflow: hidden;
+}
+.article-meta {
+  padding: 20px 24px 0;
+}
+.article-date, .article-date a,
+.article-category, .article-category a {
+  color: #9aa6b5 !important;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: normal;
+}
+.article-header {
+  padding: 12px 24px 0;
+}
+.article-title, .article-title a {
+  color: #f2faff !important;
+  font-size: 22px;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+}
+.article-title a:hover {
+  color: #00e5ff !important;
+}
+.article-entry {
+  color: #d3dbe6;
+  padding: 12px 24px 0;
+}
+.article-entry p {
+  color: #c6d0dc;
+}
+.article-entry a {
+  color: #00e5ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.article-entry a:hover {
+  color: #7df3ff;
+  border-bottom-color: #7df3ff;
+}
+.article-entry code {
+  background: rgba(0, 229, 255, 0.12);
+  color: #7df3ff;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.article-entry img {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+}
+.article-entry blockquote {
+  margin: 16px 0;
+  padding: 12px 20px;
+  border-left: 3px solid rgba(0, 229, 255, 0.5);
+  border-radius: 0 12px 12px 0;
+  background: rgba(0, 229, 255, 0.06);
+  color: #b8c2cf;
+}
+.article-entry table {
+  border-collapse: collapse;
+}
+.article-entry th, .article-entry td {
+  border-bottom: 1px solid rgba(0, 229, 255, 0.14);
+}
+.article-entry th {
+  color: #7df3ff;
+}
+.article-footer {
+  border-top: 1px solid rgba(0, 229, 255, 0.14);
+  margin: 20px 24px 24px;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.article-footer a {
+  color: #9aa6b5 !important;
+  text-shadow: none;
+}
+.article-footer a:hover {
+  color: #fff !important;
+}
+.article-tag-list-item {
+  margin-right: 12px;
+}
+.article-tag-list-link {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  color: #9ad9e8 !important;
+}
+.article-share-link {
+  display: none !important;
+}
+.article-read-more {
+  margin-left: auto;
+  color: #00e5ff !important;
+  text-decoration: none;
+  font-size: 14px;
+}
+.article-read-more:hover {
+  text-decoration: underline;
+}
+.article-more-link a {
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  color: #7df3ff;
+  text-shadow: none;
+}
+/* ---------- 详情页正文 ---------- */
+.post-article .article-entry {
+  padding: 16px 24px 0;
+}
+.article-entry pre, .article-entry .highlight {
+  background: rgba(3, 7, 14, 0.75) !important;
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: inset 0 0 20px rgba(0, 229, 255, 0.05);
+}
+/* ---------- 页脚 ---------- */
+#footer {
+  background: transparent !important;
+  border-top: 1px solid rgba(0, 229, 255, 0.14);
+  color: #8fa3bd;
+  padding: 30px 24px;
+  text-align: center;
+}
+#footer a {
+  color: #cfd8e3;
+}
+/* ---------- 侧边栏小部件（归档/分类等页面） ---------- */
+.widget {
+  padding: 20px;
+  margin-bottom: 24px;
+  color: #d3dbe6;
+  text-shadow: none;
+}
+.widget a {
+  color: #00e5ff;
+}
+.widget-title, .widget-list-title {
+  color: #fff;
+  text-shadow: none;
+}
+/* ---------- 移动端抽屉导航：桌面隐藏 ---------- */
+#mobile-nav {
+  display: none;
+}
+@media (max-width: 479px) {
+  body.mobile-nav-on #mobile-nav {
+    display: block;
+  }
+}
+/* ---------- 卡片上方日期 ---------- */
+.article-meta {
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+.article-date, .article-date a {
+  color: #b8c2cf !important;
+  text-shadow: none;
+}
+/* ---------- 归档列表 ---------- */
+.archives-wrap {
+  margin-bottom: 24px;
+}
+.archive-year {
+  color: #fff !important;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: none;
+}
+.archive-article {
+  margin: 0 0 16px 0;
+}
+.archive-article-inner {
+  background: linear-gradient(160deg, rgba(13, 20, 36, 0.86), rgba(8, 12, 22, 0.82)) !important;
+  border: 1px solid rgba(0, 229, 255, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 229, 255, 0.07) !important;
+  padding: 18px 22px;
+}
+.archive-article-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.archive-article-date, .archive-article-date a {
+  color: #9aa6b5 !important;
+  text-shadow: none;
+  font-size: 13px;
+}
+.archive-article-title, .archive-article-title a {
+  color: #fff !important;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.archive-article-title a:hover {
+  color: #00e5ff !important;
+}
+/* ---------- 首页列表：摘要多行省略截断（详情页不截断） ---------- */
+.article-excerpt {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.article-excerpt h2,
+.article-excerpt h3,
+.article-excerpt h4,
+.article-excerpt pre,
+.article-excerpt figure,
+.article-excerpt blockquote,
+.article-excerpt .highlight,
+.article-excerpt p:not(:first-of-type) {
+  display: none;
+}
+.article-excerpt .article-more-link {
+  display: none;
+}
+/* ---------- 分页控件 ---------- */
+#page-nav {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 32px 0 !important;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  overflow: visible !important;
+}
+#page-nav a,
+#page-nav span {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px !important;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  background: rgba(0, 229, 255, 0.08);
+  color: #cfd8e3 !important;
+  font-size: 15px;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+#page-nav a:hover {
+  background: rgba(0, 229, 255, 0.18) !important;
+  color: #00e5ff !important;
+}
+#page-nav .prev,
+#page-nav .next,
+#page-nav .extend {
+  float: none;
+  min-width: 44px;
+  padding: 0 16px !important;
+}
+#page-nav .current {
+  background: #00e5ff !important;
+  color: #0d1420 !important;
+  font-weight: 700;
+}
+#page-nav .space {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+/* ---------- 卡片加宽、内边距加大 ---------- */
+.article-inner {
+  padding: 48px 56px;
+}
+.article-meta,
+.article-header,
+.article-entry {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.article-footer {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+/* ---------- 首页列表卡片：内容居中 ---------- */
+.article-index {
+  text-align: center;
+}
+.article-index .article-footer {
+  justify-content: center;
+}
+/* ---------- 详情页版式：标题居中，正文左对齐（更易读） ---------- */
+.article:not(.article-index) .article-meta,
+.article:not(.article-index) .article-header {
+  text-align: center;
+}
+.article:not(.article-index) .article-title,
+.article:not(.article-index) .article-title a {
+  font-size: 42px;
+  line-height: 1.25;
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+}
+/* 标题下渐变装饰线 */
+.article:not(.article-index) .article-header {
+  padding-bottom: 18px;
+  position: relative;
+}
+.article:not(.article-index) .article-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #00e5ff, rgba(123, 92, 255, 0.9), transparent);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+}
+/* 正文排成一列窄栏，居中放置、文字左对齐，长文更易读 */
+.article:not(.article-index) .article-entry {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 17px;
+}
+.article:not(.article-index) .article-entry p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin: 14px 0;
+}
+.article:not(.article-index) .article-entry h2 {
+  font-size: 30px;
+  margin: 32px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.18);
+}
+.article:not(.article-index) .article-entry h3 {
+  font-size: 21px;
+  margin: 24px 0 12px;
+}
+.article:not(.article-index) .article-entry pre,
+.article:not(.article-index) .article-entry figure,
+.article:not(.article-index) .article-entry blockquote,
+.article:not(.article-index) .article-entry table {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+.article:not(.article-index) .article-entry pre,
+.article:not(.article-index) .article-entry .highlight {
+  max-width: 100%;
+  overflow-x: auto;
+}
+/* ---------- 详情页上一篇/下一篇导航：胶囊卡片，水平居中 ---------- */
+#article-nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 28px 0 !important;
+  text-align: center;
+  flex-wrap: wrap;
+}
+#article-nav::before {
+  display: none;
+}
+.article-nav-link-wrap {
+  float: none !important;
+  width: auto !important;
+  text-align: center !important;
+  padding: 14px 28px !important;
+  margin-top: 0;
+  background: linear-gradient(160deg, rgba(13, 20, 36, 0.86), rgba(8, 12, 22, 0.82));
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 229, 255, 0.06);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: 220px;
+}
+.article-nav-link-wrap:hover {
+  border-color: rgba(0, 229, 255, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 24px rgba(0, 229, 255, 0.16);
+}
+#article-nav-newer,
+#article-nav-older {
+  float: none !important;
+  text-align: center !important;
+}
+.article-nav-caption {
+  color: #7df3ff;
+}
+.article-nav-title {
+  color: #cfd8e3;
+}
+/* ---------- 评论区卡片 ----------
+   关键修复：评论区之前被 giscus iframe 的 100% 宽度连同
+   内边距一起撑出父容器约 80px，导致评论框比正文框宽。
+   用 border-box + 明确宽度，让它与正文卡片完全对齐。 */
+#comments {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 32px 36px;
+  background: linear-gradient(160deg, rgba(13, 20, 36, 0.86), rgba(8, 12, 22, 0.82));
+  border: 1px solid rgba(0, 229, 255, 0.24);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 229, 255, 0.08);
+}
+#comments iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+/* ---------- 移动端适配：缩小卡片内边距 ---------- */
+@media (max-width: 767px) {
+  .article-inner {
+    padding: 28px 22px;
+    border-radius: 14px !important;
+  }
+  #comments {
+    padding: 22px 16px;
+    border-radius: 14px;
+  }
+  .article:not(.article-index) .article-title,
+  .article:not(.article-index) .article-title a {
+    font-size: 30px;
+  }
+  .article-nav-link-wrap {
+    min-width: 0;
+    flex: 1 1 100%;
+    padding: 12px 16px !important;
+  }
+}
+/* ---------- 细节：滚动条 / 文字选区 ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(8, 12, 22, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.45);
+}
+::selection {
+  background: rgba(0, 229, 255, 0.35);
+  color: #fff;
+}
+/* 注：部分内容可能由AI生成 */
