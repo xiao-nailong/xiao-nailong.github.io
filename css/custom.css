@@ -901,3 +901,6 @@ body::after {
   }
 }
 /* 注：部分内容可能由AI生成 */
+
+/* 上一篇/下一篇顺序修正：旧文章在左，新文章在右 */
+#article-nav { flex-direction: row-reverse; }
